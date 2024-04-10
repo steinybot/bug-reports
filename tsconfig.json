@@ -1,0 +1,10 @@
+{
+  "include": [
+    "index.ts"
+  ],
+  "compilerOptions": {
+    "module": "NodeNext",
+    "target": "ESNext",
+    "moduleResolution": "NodeNext",
+  }
+}
