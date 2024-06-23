@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package bugs;
+
+message Request {
+    oneof sealed_value {
+        Echo echo = 1;
+    }
+}
+
+message Echo {
+    string message = 1;
+}
