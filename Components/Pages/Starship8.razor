@@ -20,6 +20,7 @@
     <div>
         <ValidationMessage For="() => Model!.Options" />
     </div>
+    <Game @bind-Model="Model.Game" />
     <div>
         <button type="submit">Update</button>
     </div>
@@ -35,7 +36,7 @@
 
     protected override void OnInitialized()
     {
-        Model ??= new();
+        Model ??= new() { Game = new() };
         editContext = new(Model);
         editContext.OnValidationRequested += HandleValidationRequested;
         messageStore = new(editContext);
@@ -60,6 +61,12 @@
         public bool Subsystem1 { get; set; }
         public bool Subsystem2 { get; set; }
         public bool Options => Subsystem1 || Subsystem2;
+        public required Game Game { get; set; }
+    }
+
+    public class Game
+    {
+        public int Score { get; set; }
     }
 
     public void Dispose()
