@@ -305,4 +305,7 @@ gradle-app.setting
 # Java heap dump
 *.hprof
 
+# bnd cache directory
+cnf/cache/
+
 # End of https://www.toptal.com/developers/gitignore/api/vim,emacs,linux,macos,windows,intellij+all,visualstudiocode,gradle,java

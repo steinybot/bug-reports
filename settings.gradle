@@ -4,5 +4,16 @@
  * The settings file is used to specify which projects to include in your build.
  * For more detailed information on multi-project builds, please refer to https://docs.gradle.org/8.14.3/userguide/multi_project_builds.html in the Gradle documentation.
  */
+ 
+pluginManagement {
+  plugins {
+    id "biz.aQute.bnd.builder" version "7.1.0"
+  }
+}
+
+// Configure the bnd workspace plugin
+plugins {
+    id "biz.aQute.bnd.workspace" version "7.1.0"
+}
 
 rootProject.name = 'bug-reports'

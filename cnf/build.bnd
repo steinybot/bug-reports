@@ -1,0 +1,86 @@
+#
+# Workspace configuration for bug-reports
+#
+
+#
+# Workspace Properties
+#
+Bundle-Copyright: Copyright (c) Jason Pickens and contributors.
+Bundle-License: Apache-2.0
+Bundle-Vendor: Jason Pickens
+
+#
+# Output Configuration
+#
+# Use separate output directories for different build tools to avoid conflicts
+target-dir: generated${if;${driver;eclipse};;/${driver}}
+bin: ${target-dir}/classes
+testbin: ${target-dir}/test-classes
+
+#
+# Java version
+#
+javac.source: 17
+javac.target: 17
+
+#
+# Test and OSGi Configuration
+#
+-tester: biz.aQute.tester
+-testpath: \
+	biz.aQute.tester;version=7.0.0
+
+#
+# Default runfw
+#
+-runfw: org.eclipse.osgi
+
+#
+# Default VM properties
+#
+-runvm: -Xmx512m
+
+#
+# Bundle defaults
+#
+-sources: true
+-contract: *
+
+#
+# Repository plugins
+#
+releaserepo:            ${workspace}/dist/bundles
+mavencentral:           https://repo.maven.apache.org/maven2
+ossrh:                  https://oss.sonatype.org/content/repositories/snapshots
+
+-plugin.0.Main:\
+    aQute.bnd.repository.maven.provider.MavenBndRepository;\
+    	tags  = 'resolve'; \
+        name="Maven Central";\
+        releaseUrl="${mavencentral}";\
+        snapshotUrl="${ossrh}";\
+        index="${.}/central.mvn";\
+        readOnly=true,\
+    aQute.bnd.repository.maven.provider.MavenBndRepository;\
+        tags  = '-'; \
+        name="Local";\
+        noupdateOnRelease=true,\
+    aQute.bnd.repository.maven.provider.MavenBndRepository;\
+    	tags  = '-'; \
+        name="Release";\
+        releaseUrl="${fileuri;${releaserepo}}";\
+        snapshotUrl="${fileuri;${releaserepo}}";\
+        noupdateOnRelease=true
+
+-plugin.9.Baseline:\
+    aQute.bnd.repository.maven.provider.MavenBndRepository;\
+       tags  = '-'; \
+       name="Baseline";\
+       releaseUrl="${mavencentral}";\
+       index="${.}/baseline.mvn";\
+       readOnly=true
+       
+-buildrepo: Local
+-releaserepo: Release
+
+-baselinerepo: Baseline

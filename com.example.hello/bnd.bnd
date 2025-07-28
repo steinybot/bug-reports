@@ -1,0 +1,23 @@
+#
+# Bundle configuration for hello world example
+#
+
+Bundle-Name: Hello World Example
+Bundle-Description: A simple example bundle for the bnd workspace
+Bundle-Version: 1.0.0
+
+# Export the main API package
+Export-Package: com.example.hello.api
+
+# Private packages (implementation details)
+Private-Package: com.example.hello.impl
+
+# Test dependencies - Need both API and Engine for JUnit 5
+-testpath: \
+	org.junit.jupiter:junit-jupiter;version=5.13.4
+
+# Include source in the bundle
+-sources: true
+
+# Configure DS (Declarative Services) if needed
+-dsannotations: *
