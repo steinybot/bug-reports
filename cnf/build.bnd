@@ -1,0 +1,13 @@
+# OSGi dependencies
+osgi.annotation: org.osgi:osgi.annotation:8.1.0
+osgi.core: org.osgi:osgi.core:8.0.0
+
+# Testing
+junit: org.junit:junit:4.13.2
+
+# SCR annotations
+osgi.cmpn: org.osgi:osgi.cmpn:8.1.0
+
+# Default build settings
+-resolve.effective: active
+-runee: JavaSE-11
