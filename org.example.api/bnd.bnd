@@ -1,1 +1,6 @@
-Export-Package: org.example.api
+#
+# org.example.api
+#
+
+-buildpath:  \
+	osgi.annotation
