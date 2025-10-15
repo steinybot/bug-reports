@@ -14,6 +14,13 @@
         readOnly=true; \
         name="OSGI R8 - Runtime Distro"
 
+-plugin.30.mvn-repo-master: \
+    aQute.bnd.repository.maven.provider.MavenBndRepository; \
+        releaseUrl="https://raw.githubusercontent.com/nroduit/mvn-repo/master/"; \
+        index=${.}/github.mvn; \
+        readOnly=true; \
+        name="GitHub mvn-repo-master"
+
 -runsystemcapabilities.dflt:    ${native_capability}
 
 debug-bundles: \

@@ -12,3 +12,7 @@
 	org.apache.servicemix.bundles.junit, \
 	assertj-core
 
+
+-includeresource: \
+  linux-aarch64/libopencv_java.so=${repo;org.weasis.thirdparty.org.opencv:libopencv_java:so:linux-aarch64;4.6.0-dcm},\
+  linux-x86-64/libopencv_java.so=${repo;org.weasis.thirdparty.org.opencv:libopencv_java:so:linux-x86-64;4.6.0-dcm}

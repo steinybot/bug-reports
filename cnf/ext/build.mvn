@@ -103,4 +103,3 @@ org.objenesis:objenesis:2.6
 
 org.osgi:osgi.enroute.junit.wrapper:4.12.0
 org.osgi:osgi.enroute.hamcrest.wrapper:1.3.0
-
