@@ -1,0 +1,7 @@
+-runfw: org.apache.felix.framework;version='[7.0.5,7.0.5]'
+-runee: JavaSE-21
+-runrequires: \
+	bnd.identity;id='org.apache.felix.gogo.shell';version='[1.1.4,2.0.0)',\
+	bnd.identity;id='org.apache.felix.gogo.command';version='[1.1.2,2.0.0)',\
+	bnd.identity;id='org.example.impl';version='[1.0.0,2.0.0)'
+-resolve: auto
