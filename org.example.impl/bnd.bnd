@@ -9,7 +9,6 @@
 	
 
 -testpath: \
-	biz.aQute.wrapper.junit, \
-	biz.aQute.wrapper.hamcrest, \
-	org.assertj.core
+	org.apache.servicemix.bundles.junit, \
+	assertj-core
 

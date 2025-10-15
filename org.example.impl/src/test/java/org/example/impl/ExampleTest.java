@@ -8,6 +8,7 @@ public class ExampleTest {
 
     @Test
     public void test() {
-        fail("Not yet implemented");
+        String result = new Example().sayHello("Bob");
+        assertEquals("Hello Bob", result);
     }
 }
